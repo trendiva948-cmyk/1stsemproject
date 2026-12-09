@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head><title>Paper & Pen</title><link rel="stylesheet" href="style.css"></head>
+<body>
+
+  <nav id="nav" hidden>
+    <b onclick="go('home')">🪶 Paper & Pen</b>
+    <div>
+      <a onclick="go('home')">Home</a> <a onclick="go('shop')">Shop</a>
+      <a onclick="go('orders')">Orders</a> <a onclick="go('about')">About</a>
+      <a onclick="go('cart')">🛒(<span id="cnt">0</span>)</a>
+      <a onclick="nav.hidden=true;go('login')">Logout</a>
+    </div>
+  </nav>
+
+  <section id="login" class="page hero">
+    <div class="box">
+      <button class="btn" onclick="lt.innerText='Welcome Back!';lb.innerText='Login'">Login</button>
+      <button class="btn alt" onclick="lt.innerText='Sign Up';lb.innerText='Create Account'">Sign Up</button>
+      <h2 id="lt" style="margin-top:10px">Welcome Back!</h2>
+      <input id="em" placeholder="Email"> <input id="pw" type="password" placeholder="Password">
+      <button id="lb" class="btn full" onclick="if(em.value&&pw.value){nav.hidden=false;go('home')}else alert('Fill details')">Login</button>
+    </div>
+  </section>
+
+  <section id="home" class="page hero" hidden>
+    <div><h1>Paper & Pen</h1><p>Write • Study • Create</p><button class="btn" onclick="go('shop')">Shop Now</button></div>
+  </section>
+
+  <section id="shop" class="page pad" hidden><h2 class="title">Our Products</h2><div id="grid" class="grid"></div></section>
+
+  <section id="cart" class="page pad" hidden>
+    <h2 class="title">Checkout</h2>
+    <div class="grid">
+      <div class="box"><h3>Cart</h3><div id="clist">Empty</div><h3>Total: ₹<span id="tot">0</span></h3></div>
+      <div class="box"><h3>Address</h3><input placeholder="Name"><input placeholder="City"><button class="btn full" onclick="order()">Place Order</button></div>
+    </div>
+  </section>
+
+  <section id="orders" class="page pad" hidden><h2 class="title">My Orders</h2><div id="olist" class="box">No orders yet.</div></section>
+
+  <section id="about" class="page hero" hidden>
+    <div style="max-width:450px"><h1>About Us</h1><p>Quality notebooks, pens & stationery — every great idea starts with a pen!</p><button class="btn" onclick="go('shop')">Shop Now</button></div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
